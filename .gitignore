@@ -44,3 +44,9 @@ playwright-report/
 
 *storybook.log
 storybook-static
+
+# Documentacao de trabalho (specs, planos) — nunca versionada
+docs/
+
+# Workspace do subagent-driven-development (scratch, nunca versionado)
+.superpowers/

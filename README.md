@@ -50,10 +50,10 @@ pnpm build
 
 `vitest.config.ts` declares **two projects**, and `pnpm test:unit` runs both:
 
-| Project     | Environment              | What it picks up                          |
-| ----------- | ------------------------ | ----------------------------------------- |
-| _(default)_ | jsdom                    | `src/**/__tests__/*` (`e2e/**` excluded)   |
-| `storybook` | headless Chromium        | every `*.stories.ts` under `src/`          |
+| Project     | Environment       | What it picks up                                         |
+| ----------- | ----------------- | -------------------------------------------------------- |
+| _(default)_ | jsdom             | `*.spec.ts` co-located across `src/` (`e2e/**` excluded) |
+| `storybook` | headless Chromium | every `*.stories.ts` under `src/`                        |
 
 The `storybook` project runs through `@vitest/browser-playwright`, so Playwright browsers must be installed or it will fail.
 
@@ -65,7 +65,7 @@ pnpm test:unit
 pnpm test:unit --project=storybook
 
 # A specific file, or a specific test by name
-pnpm test:unit src/__tests__/App.spec.ts
+pnpm test:unit src/shared/ui/custom-button/CustomButton.spec.ts
 pnpm test:unit -t "mounts renders"
 ```
 
@@ -122,23 +122,55 @@ Prettier: no semicolons, single quotes, 100 columns.
 ### Before Committing
 
 ```sh
-pnpm lint && pnpm type-check && pnpm test:unit
+pnpm lint && pnpm type-check && pnpm test:unit --run && pnpm test:e2e
 ```
 
 In that order — `lint` modifies files.
 
 ## Project Structure
 
+The codebase follows [Feature-Sliced Design](https://feature-sliced.design/).
+
 ```
 src/
-  App.vue            # still the create-vue placeholder
-  main.ts            # app bootstrap: Pinia + Router
-  router/index.ts    # routes: [] — nothing registered yet
-  stores/            # Pinia stores
-  stories/           # Storybook sample components (Button, Header, Page)
-  __tests__/         # Vitest specs (jsdom)
-e2e/                 # Playwright specs
-.storybook/          # Storybook config
+  main.ts              # Vite entrypoint; delegates to app/providers
+  app/                 # composition: router, providers, styles, shell
+    router/            #   routes derived from the lab registry
+    providers/         #   installs Pinia and PrimeVue
+    styles/            #   Tailwind entrypoint
+    tests/             #   mountWithApp and jsdom shims
+    App.vue            #   sidebar + <RouterView>
+  pages/               # one slice per screen
+    home/              #   study progress panel
+    catalog/           #   lab cards, grouped by topic
+    labs/<slug>/       #   PracticePage and CasesPage for each lab
+  widgets/             # composed UI blocks
+    app-sidebar/       #   side navigation
+    lab-shell/         #   chrome around every lab screen
+  features/            # user actions
+    set-lab-status/    #   change a lab's study status
+  entities/            # domain
+    lab/               #   types, registry (single source), grouping
+    lab-progress/      #   Pinia store + persistence
+  shared/              # generic, domain-free
+    ui/                #   PrimeVue wrappers + barrel
+e2e/                   # Playwright specs
 ```
 
 `@` is aliased to `src/` in both `vite.config.ts` and `tsconfig.app.json` — keep the two in sync.
+
+**Imports only go down:** `app → pages → widgets → features → entities → shared`. A layer never
+imports from a layer above it, nor from a sibling slice in the same layer. The one exception:
+`.spec.ts` files may import `@/app/tests/mountWithApp`, the shared mount helper.
+
+Specs sit next to what they test (`CustomButton.vue` beside `CustomButton.spec.ts`). Global test
+helpers live in `src/app/tests/`.
+
+### Adding a lab
+
+1. Add an entry to `src/entities/lab/model/labs.registry.ts`.
+2. Create `src/pages/labs/<slug>/ui/` with `PracticePage.vue` and `CasesPage.vue`.
+3. Write the `.spec.ts` beside them, using `pages/labs/mount-props/` as the template.
+
+The route, the catalog card and the sidebar entry all appear on their own —
+`src/app/router/routes.spec.ts` fails if you forget either side.

@@ -1,16 +1,6 @@
 import { createApp } from 'vue'
-import { createPinia } from 'pinia'
+import App from './app/App.vue'
+import { registerProviders } from './app/providers'
+import './app/styles/main.css'
 
-import App from './App.vue'
-import router from './router'
-
-import PrimeVue from 'primevue/config'
-import Aura from '@primeuix/themes/aura'
-
-const app = createApp(App)
-
-app.use(createPinia())
-app.use(router)
-app.use(PrimeVue, { ripple: true, theme: Aura })
-
-app.mount('#app')
+registerProviders(createApp(App)).mount('#app')

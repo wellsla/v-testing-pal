@@ -1,8 +1,28 @@
-import { test, expect } from '@playwright/test'
+import { expect, test } from '@playwright/test'
+import { labs } from '../src/entities/lab/model/labs.registry'
 
-// See here how to get started:
-// https://playwright.dev/docs/intro
-test('visits the app root url', async ({ page }) => {
+test('navega da home até a prática de um lab', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('h1')).toHaveText('You did it!')
+  await expect(page.getByRole('heading', { name: 'v-testing-pal' })).toBeVisible()
+
+  await page.getByTestId('nav-catalog').click()
+  await expect(page.getByRole('heading', { name: 'Catálogo de testes' })).toBeVisible()
+
+  await page.getByRole('link', { name: 'mount() e props' }).first().click()
+  await expect(page).toHaveURL(/\/labs\/mount-props$/)
+
+  await page.getByRole('link', { name: 'Casos de uso →' }).click()
+  await expect(page).toHaveURL(/\/labs\/mount-props\/cases$/)
+})
+
+test('mantém o status escolhido após recarregar a página', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByTestId('progress-summary')).toContainText(`0/${labs.length}`)
+
+  await page.getByLabel('Status do lab').first().click()
+  await page.getByRole('option', { name: 'Concluído' }).click()
+  await expect(page.getByTestId('progress-summary')).toContainText(`1/${labs.length}`)
+
+  await page.reload()
+  await expect(page.getByTestId('progress-summary')).toContainText(`1/${labs.length}`)
 })
