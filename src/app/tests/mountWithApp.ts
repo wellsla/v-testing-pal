@@ -1,8 +1,8 @@
 import { mount, type ComponentMountingOptions } from '@vue/test-utils'
 import { createPinia } from 'pinia'
 import PrimeVue from 'primevue/config'
-import Aura from '@primeuix/themes/aura'
 import type { Component } from 'vue'
+import { primeVueOptions } from '../providers/primevue'
 import { installJsdomShims } from './jsdomShims'
 
 installJsdomShims()
@@ -19,7 +19,7 @@ export function mountWithApp<T extends Component>(
   const globalOptions = options.global ?? {}
   const plugins: NonNullable<ComponentMountingOptions<T>['global']>['plugins'] = [
     createPinia(),
-    [PrimeVue, { theme: { preset: Aura } }],
+    [PrimeVue, primeVueOptions],
     ...(globalOptions.plugins ?? []),
   ]
 

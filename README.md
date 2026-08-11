@@ -32,7 +32,15 @@ Requires Node `^22.18.0 || >=24.12.0` and pnpm.
 ```sh
 pnpm install
 npx playwright install   # required by both the Storybook test project and E2E
+cp .env.example .env.local   # then paste your PrimeVue license token
 ```
+
+PrimeVue 5 verifies a license token at startup. Without one it logs
+`[PrimeUI] license is not configured` on every mount **and injects a fixed red
+"Invalid PrimeUI License" banner into the running app**. A free community token is issued
+per developer at [primevue.org](https://primevue.org); `.env.local` is git-ignored, so each
+developer supplies their own. The token is read once in `src/app/providers/primevue.ts` and
+reused by the app, the tests and Storybook.
 
 ### Compile and Hot-Reload for Development
 

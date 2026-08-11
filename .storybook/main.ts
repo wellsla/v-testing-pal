@@ -1,8 +1,10 @@
 import type { StorybookConfig } from '@storybook/vue3-vite';
 
 const config: StorybookConfig = {
+  // O glob de .mdx foi removido: nao ha nenhum no projeto e o Storybook
+  // avisa "No story files found" a cada execucao. Reponha a linha
+  // "../src/**/*.mdx" quando escrever a primeira pagina de documentacao.
   "stories": [
-    "../src/**/*.mdx",
     "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"
   ],
   "addons": [
