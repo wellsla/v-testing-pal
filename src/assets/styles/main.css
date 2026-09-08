@@ -1,0 +1,36 @@
+/*
+ * Estilo global mínimo. Tudo que for de componente vive em <style scoped> com
+ * classes BEM, e os valores vêm dos design tokens do tema (--p-*), como no
+ * piperun-dev. Este arquivo só normaliza o documento e declara utilitários que
+ * seriam repetidos em toda tela.
+ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--p-font-family, system-ui, sans-serif);
+    color: var(--p-text-color);
+    background: var(--p-content-background);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+code {
+    font-family: ui-monospace, monospace;
+    font-size: 0.875em;
+    background: var(--p-surface-100);
+    border-radius: var(--p-border-radius-sm, 4px);
+    padding: 0 0.25rem;
+}

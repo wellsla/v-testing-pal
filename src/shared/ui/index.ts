@@ -1,6 +1,0 @@
-export { default as CustomButton } from './custom-button/CustomButton.vue'
-export { default as CustomCard } from './custom-card/CustomCard.vue'
-export { default as CustomProgressBar } from './custom-progress-bar/CustomProgressBar.vue'
-export { default as CustomSelect } from './custom-select/CustomSelect.vue'
-export { default as CustomTag } from './custom-tag/CustomTag.vue'
-export type { SelectOption } from './custom-select/select.types'

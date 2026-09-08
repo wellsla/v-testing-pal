@@ -1,10 +1,15 @@
 {
   "extends": "@vue/tsconfig/tsconfig.dom.json",
   "include": ["env.d.ts", "src/**/*", "src/**/*.vue"],
-  "exclude": ["src/**/__tests__/*", "src/**/*.spec.ts", "src/app/tests/**"],
+  "exclude": ["src/**/*.spec.ts", "src/mocks/**"],
   "compilerOptions": {
     // Extra safety for array and object lookups, but may have false positives.
     "noUncheckedIndexedAccess": true,
+
+    // O piperun-dev exige extensao explicita em todo import local (.ts/.vue),
+    // via eslint-plugin-import-x. Espelhamos a convencao aqui; como o projeto e
+    // apenas type-check (noEmit), o TypeScript aceita importar ".ts".
+    "allowImportingTsExtensions": true,
 
     // Path mapping for cleaner imports.
     "paths": {

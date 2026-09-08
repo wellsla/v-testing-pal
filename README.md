@@ -1,184 +1,189 @@
 # v-testing-pal
 
-Vue 3 + Vite + TypeScript playground wired with a full testing stack: Vitest (jsdom), Storybook 10 with story-as-test in a real browser, Playwright for E2E, and MSW for network mocking.
+Laboratório para praticar **Vitest**, **Playwright** e **MSW** num ambiente que espelha o front
+do CRM PipeRun. A ideia é estudar aqui e aplicar lá sem tradução: estrutura de pastas, estilo de
+código, convenções de teste e tooling seguem as instruções do `piperun-dev`.
 
-Stack: Vue 3.5, Vue Router 5, Pinia 4, Vite 8, TypeScript 6, Storybook 10, Vitest 4, Playwright 1.61.
+Stack: Vue 3.5, Vue Router 5, Pinia 4, PrimeVue 5, Vite 8, TypeScript 6, Vitest 4,
+Storybook 10, Playwright 1.63, MSW 2, Axios.
 
-## Recommended IDE Setup
+## Instalação
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-Requires Node `^22.18.0 || >=24.12.0` and pnpm.
+Requer Node `^22.18.0 || >=24.12.0` e pnpm.
 
 ```sh
 pnpm install
-npx playwright install   # required by both the Storybook test project and E2E
-cp .env.example .env.local   # then paste your PrimeVue license token
+pnpm exec playwright install   # usado pelo projeto storybook do Vitest e pelo E2E
+cp .env.example .env.local     # cole aqui o seu token do PrimeVue
 ```
 
-PrimeVue 5 verifies a license token at startup. Without one it logs
-`[PrimeUI] license is not configured` on every mount **and injects a fixed red
-"Invalid PrimeUI License" banner into the running app**. A free community token is issued
-per developer at [primevue.org](https://primevue.org); `.env.local` is git-ignored, so each
-developer supplies their own. The token is read once in `src/app/providers/primevue.ts` and
-reused by the app, the tests and Storybook.
+O PrimeVue 5 verifica um token de licença no boot. Sem ele, registra
+`[PrimeUI] license is not configured` a cada mount **e injeta um banner vermelho fixo na
+aplicação**. Um token de comunidade é emitido por desenvolvedor em
+[primevue.org](https://primevue.org); `.env.local` é ignorado pelo git, então cada um usa o seu.
+O token é lido uma vez em `src/plugins/primevue.ts` e reaproveitado pelo app, pelos testes e
+pelo Storybook.
 
-### Compile and Hot-Reload for Development
+## Comandos
 
 ```sh
-pnpm dev
+pnpm dev              # Vite :5173 (o worker do MSW sobe junto)
+pnpm build            # type-check + build
+pnpm type-check       # vue-tsc --build
+pnpm lint             # oxlint --fix, depois eslint --fix — é também o formatador
+pnpm storybook        # Storybook :6006
+pnpm test:unit        # os dois projetos Vitest
+pnpm test:e2e         # Playwright (sobe o servidor sozinho)
 ```
 
-### Type-Check, Compile and Minify for Production
+## Estrutura
 
-```sh
-pnpm build
+A organização é por **responsabilidade**, igual à de `piperun-dev/front/src`. Não é
+Feature-Sliced Design: não há hierarquia de camadas nem regra de importação só "para baixo".
+
+```
+src/
+  main.ts                    # boot: sobe o MSW em dev e monta o app
+  App.vue
+  assets/styles/             # CSS global mínimo; o resto é <style scoped>
+  components/                # reutilizáveis cross-feature, uma pasta por componente
+    PipeButton/              #   PipeButton.vue + .spec.ts + .stories.ts
+    PipeCard/ PipeProgressBar/ PipeSelect/ PipeTag/
+  features/
+    lab/components/          # LabShell, LabStatusSelect
+  layouts/
+    DefaultLayout.vue
+    components/AppSidebar.vue
+  pages/                     # componentes de rota; a pasta espelha a URL
+    home/HomeIndex.vue
+    catalog/CatalogIndex.vue
+    labs/mountProps/         #   LabPractice.vue e LabCases.vue
+  plugins/
+    http/                    # instância Axios usada por toda a camada de services
+    primevue.ts              # opções compartilhadas por app, testes e Storybook
+  router/routes/             # Home.ts, Catalog.ts, Labs.ts
+  services/
+    lab/                     # LabService.ts + enums/{index,maps,options}.ts + interfaces/
+  shared/
+    helpers/ interfaces/ variables/ testing/
+  store/pinia/modules/       # labProgress.ts
+  mocks/                     # MSW: handlers, worker (browser) e server (Vitest)
+e2e/                         # specs do Playwright
 ```
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+`@` é alias de `src/` em `vite.config.ts` e em `tsconfig.app.json` — mantenha os dois em sincronia.
+Todo import local carrega a extensão (`.ts`, `.vue`), como no `piperun-dev`.
 
-`vitest.config.ts` declares **two projects**, and `pnpm test:unit` runs both:
+## Testes unitários
 
-| Project     | Environment       | What it picks up                                         |
-| ----------- | ----------------- | -------------------------------------------------------- |
-| _(default)_ | jsdom             | `*.spec.ts` co-located across `src/` (`e2e/**` excluded) |
-| `storybook` | headless Chromium | every `*.stories.ts` under `src/`                        |
+`vitest.config.ts` declara **dois projetos**, e `pnpm test:unit` roda os dois:
 
-The `storybook` project runs through `@vitest/browser-playwright`, so Playwright browsers must be installed or it will fail.
+| Projeto     | Ambiente          | O que pega                                  |
+| ----------- | ----------------- | ------------------------------------------- |
+| `unit`      | jsdom             | `src/**/*.spec.ts`, colocados ao lado do código |
+| `storybook` | Chromium headless | todo `*.stories.ts` sob `src/`               |
+
+O projeto `unit` carrega `src/mocks/vitest.setup.ts`, que sobe o MSW com
+`onUnhandledRequest: "error"` — requisição sem handler vira falha de teste, não timeout.
+
+O projeto `storybook` passa pelo `@vitest/browser-playwright`, então exige os browsers do
+Playwright instalados. Para isolar quando eles não estiverem disponíveis:
 
 ```sh
-# Runs both projects
-pnpm test:unit
-
-# Only the Storybook project
+pnpm test:unit --project=unit
 pnpm test:unit --project=storybook
-
-# A specific file, or a specific test by name
-pnpm test:unit src/shared/ui/custom-button/CustomButton.spec.ts
-pnpm test:unit -t "mounts renders"
+pnpm test:unit src/components/PipeSelect/PipeSelect.spec.ts
+pnpm test:unit -t "emite update"
 ```
 
-### Develop Components with [Storybook](https://storybook.js.org/)
+### Como escrever um spec
 
-Stories live in `src/**/*.stories.@(js|jsx|mjs|ts|tsx)` and docs in `src/**/*.mdx`. Addons enabled: docs, a11y, Vitest, Chromatic.
+As regras são as de `front.testing.instructions.md` do `piperun-dev`:
+
+- Spec colocado ao lado do arquivo, sufixo `.spec.ts`. Nunca pastas espelhadas nem `.test.ts`.
+- Uma factory de mount no topo do arquivo; cada teste sobrescreve só o que precisa.
+- `mount` sempre, nunca `shallowMount`. PrimeVue sempre em `global.plugins`; Pinia **real**
+  quando houver store.
+- Seletor por classe BEM, a mesma do `<style scoped>`.
+- `describe` único, `it` em português descrevendo comportamento observável, Arrange/Act/Assert.
+- Mocke só I/O. Global faltando no jsdom vai com `vi.stubGlobal` — ver
+  `src/shared/testing/matchMediaStub.ts`.
+
+`src/components/PipeSelect/PipeSelect.spec.ts` é o gabarito mais completo: stub de global,
+overlay teleportado, `attachTo` e `enableAutoUnmount`.
+
+## Storybook
+
+Stories ficam em `src/**/*.stories.ts`, ao lado do componente, em CSF3 com `tags: ["autodocs"]`
+e `argTypes` documentando cada prop. Escrever uma story é escrever um smoke test — o addon do
+Vitest roda todas em Chromium real.
 
 ```sh
-pnpm storybook          # dev server on :6006
-pnpm build-storybook    # static build
+pnpm storybook
+pnpm build-storybook
 ```
 
-Every story doubles as a smoke test through the Vitest addon — see the table above.
+## E2E
 
-### Run End-to-End Tests with [Playwright](https://playwright.dev)
+O Playwright sobe o próprio servidor: `pnpm dev` (`:5173`) local, `pnpm preview` (`:4173`) no
+CI — por isso o CI precisa de `pnpm build` antes. Chromium e Firefox habilitados; headless só
+no CI.
 
-Playwright starts its own server: `pnpm dev` (`:5173`) locally, `pnpm preview` (`:4173`) on CI. Runs on Chromium and Firefox; headless only on CI.
+`testIdAttribute` aponta para **`pipe-test-id`**, o atributo que o `piperun-dev` adotou
+(ADR-0004), e não para `data-testid`. Assim `page.getByTestId("nav-catalog")` encontra
+`pipe-test-id="nav-catalog"`, e o seletor escrito aqui é o mesmo que se escreve lá.
 
 ```sh
-# When testing on CI, must build the project first
-pnpm build
-
-# Runs the end-to-end tests
 pnpm test:e2e
-# Runs the tests only on Chromium
 pnpm test:e2e --project=chromium
-# Runs the tests of a specific file
-pnpm test:e2e e2e/vue.spec.ts
-# Runs the tests in debug mode
-pnpm test:e2e --debug
+pnpm test:e2e e2e/labNavigation.spec.ts --debug
 ```
 
-### API Mocking with [MSW](https://mswjs.io/)
+## MSW
 
-MSW is installed and the browser worker is generated at `public/mockServiceWorker.js`, but **no handlers are wired up yet** — pick where they belong (browser worker for dev/Storybook, `setupServer` for Vitest, or both) before writing them.
+Não há backend neste projeto: o MSW responde por toda a API.
 
-`pnpm-workspace.yaml` sets `allowBuilds.msw: false`, so the MSW postinstall does not run. After bumping the package, regenerate the worker manually:
+- `src/mocks/handlers.ts` — handlers compartilhados, no envelope da API do PipeRun (`data`/`meta`).
+- `src/mocks/browser.ts` — worker do navegador, iniciado por `src/main.ts` em desenvolvimento.
+- `src/mocks/server.ts` + `vitest.setup.ts` — `setupServer` para o projeto `unit`.
+
+`src/services/lab/LabService.spec.ts` mostra o ciclo completo: resposta padrão, filtro por query
+string, 404 e sobrescrita pontual com `server.use()`.
+
+`pnpm-workspace.yaml` define `allowBuilds.msw: false`, então o postinstall do MSW não roda. Ao
+atualizar a versão, regenere o worker manualmente:
 
 ```sh
 pnpm dlx msw init public
 ```
 
-### Lint and Format
+> O `piperun-dev` **não** usa MSW: lá os testes mockam o service com `vi.mock`. Pratique os dois
+> caminhos — o service continua sendo a fronteira que se mocka, muda só a ferramenta.
 
-`pnpm lint` runs oxlint then ESLint, **both with `--fix`**, so it rewrites files. ESLint imports the oxlint rules from `.oxlintrc.json` to avoid duplicate reports — add new correctness rules there.
+## Lint e formatação
 
-```sh
-pnpm lint      # oxlint --fix, then eslint --fix
-pnpm format    # prettier --write, src/ only
-```
+Não há Prettier. O `pnpm lint` roda oxlint e depois ESLint, ambos com `--fix`, e o ESLint é
+também o formatador — via `@stylistic`, com as mesmas regras do `piperun-dev`: 4 espaços, aspas
+duplas, sem ponto e vírgula, kebab-case no template e 1 atributo por linha. O Prettier foi
+removido justamente porque colapsava os atributos numa linha só.
 
-Prettier: no semicolons, single quotes, 100 columns.
+Regras novas de correctness vão no `.oxlintrc.json`; o ESLint as importa via
+`pluginOxlint.buildFromOxlintConfigFile` para não duplicar o relatório.
 
-### Before Committing
+## Adicionar um lab
+
+1. Adicione a entrada em `src/shared/variables/LabsVariables.ts`.
+2. Declare as duas rotas em `src/router/routes/Labs.ts` (`labs.<camelCase>.practice` e `.cases`).
+3. Crie `src/pages/labs/<camelCase>/` com `LabPractice.vue` e `LabCases.vue`.
+4. Escreva o `.spec.ts` ao lado, usando `pages/labs/mountProps/` como gabarito.
+
+O card do catálogo e o item da sidebar aparecem sozinhos.
+`src/router/routes/Labs.spec.ts` falha se o registry e as rotas saírem de sincronia.
+
+## Antes de commitar
 
 ```sh
 pnpm lint && pnpm type-check && pnpm test:unit --run && pnpm test:e2e
 ```
 
-In that order — `lint` modifies files.
-
-## Project Structure
-
-The codebase follows [Feature-Sliced Design](https://feature-sliced.design/).
-
-```
-src/
-  main.ts              # Vite entrypoint; delegates to app/providers
-  app/                 # composition: router, providers, styles, shell
-    router/            #   routes derived from the lab registry
-    providers/         #   installs Pinia and PrimeVue
-    styles/            #   Tailwind entrypoint
-    tests/             #   mountWithApp and jsdom shims
-    App.vue            #   sidebar + <RouterView>
-  pages/               # one slice per screen
-    home/              #   study progress panel
-    catalog/           #   lab cards, grouped by topic
-    labs/<slug>/       #   PracticePage and CasesPage for each lab
-  widgets/             # composed UI blocks
-    app-sidebar/       #   side navigation
-    lab-shell/         #   chrome around every lab screen
-  features/            # user actions
-    set-lab-status/    #   change a lab's study status
-  entities/            # domain
-    lab/               #   types, registry (single source), grouping
-    lab-progress/      #   Pinia store + persistence
-  shared/              # generic, domain-free
-    ui/                #   PrimeVue wrappers + barrel
-e2e/                   # Playwright specs
-```
-
-`@` is aliased to `src/` in both `vite.config.ts` and `tsconfig.app.json` — keep the two in sync.
-
-**Imports only go down:** `app → pages → widgets → features → entities → shared`. A layer never
-imports from a layer above it, nor from a sibling slice in the same layer. The one exception:
-`.spec.ts` files may import `@/app/tests/mountWithApp`, the shared mount helper.
-
-Specs sit next to what they test (`CustomButton.vue` beside `CustomButton.spec.ts`). Global test
-helpers live in `src/app/tests/`.
-
-### Adding a lab
-
-1. Add an entry to `src/entities/lab/model/labs.registry.ts`.
-2. Create `src/pages/labs/<slug>/ui/` with `PracticePage.vue` and `CasesPage.vue`.
-3. Write the `.spec.ts` beside them, using `pages/labs/mount-props/` as the template.
-
-The route, the catalog card and the sidebar entry all appear on their own —
-`src/app/router/routes.spec.ts` fails if you forget either side.
+Nesta ordem — `lint` altera arquivos.
