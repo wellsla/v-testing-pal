@@ -1,9 +1,17 @@
 /*
  * Estilo global mínimo. Tudo que for de componente vive em <style scoped> com
  * classes BEM, e os valores vêm dos design tokens do tema (--p-*), como no
- * piperun-dev. Este arquivo só normaliza o documento e declara utilitários que
- * seriam repetidos em toda tela.
+ * piperun-dev. Este arquivo só normaliza o documento, define as medidas de
+ * layout compartilhadas e trata o que é global por natureza (foco, links).
  */
+
+:root {
+    /* Medidas do chrome da aplicação, usadas por layout e páginas. */
+    --app-sidebar-width: 16rem;
+    --app-content-max-width: 68rem;
+    --app-gutter: 2rem;
+    --app-gutter-sm: 1.25rem;
+}
 
 *,
 *::before,
@@ -13,24 +21,58 @@
 
 body {
     margin: 0;
-    font-family: var(--p-font-family, system-ui, sans-serif);
+    /* Stack do sistema: nenhuma webfont é baixada, nenhuma requisição externa. */
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        "Roboto",
+        sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.55;
     color: var(--p-text-color);
-    background: var(--p-content-background);
+    background: var(--p-surface-50);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+    margin: 0;
 }
 
 a {
     color: inherit;
     text-decoration: none;
+    transition: color 0.15s ease;
 }
 
-a:hover {
-    text-decoration: underline;
+/*
+ * O foco visível é responsabilidade global: cada componente que ganhasse o seu
+ * próprio anel acabaria com uma espessura diferente. `:focus-visible` deixa o
+ * anel só para quem navega por teclado.
+ */
+:focus-visible {
+    outline: 2px solid var(--p-primary-color);
+    outline-offset: 2px;
+    border-radius: var(--p-border-radius-sm);
 }
 
 code {
-    font-family: ui-monospace, monospace;
-    font-size: 0.875em;
+    font-family: ui-monospace, "SFMono-Regular", "Menlo", monospace;
+    font-size: 0.8125em;
+    /*
+     * line-height herdado e padding vertical mínimo: sem isso o code vira uma
+     * caixa mais baixa que a linha e desalinha as palavras vizinhas.
+     */
+    line-height: inherit;
+    white-space: nowrap;
+    color: var(--p-text-color);
     background: var(--p-surface-100);
-    border-radius: var(--p-border-radius-sm, 4px);
-    padding: 0 0.25rem;
+    border: 1px solid var(--p-content-border-color);
+    border-radius: var(--p-border-radius-sm);
+    padding: 0 0.35em;
 }

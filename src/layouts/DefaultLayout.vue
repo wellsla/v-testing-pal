@@ -9,7 +9,9 @@ import AppSidebar from "@/layouts/components/AppSidebar.vue"
         <app-sidebar />
 
         <main class="default-layout__content">
-            <router-view />
+            <div class="default-layout__container">
+                <router-view />
+            </div>
         </main>
     </div>
 </template>
@@ -23,5 +25,25 @@ import AppSidebar from "@/layouts/components/AppSidebar.vue"
 .default-layout__content {
     flex: 1;
     min-width: 0;
+}
+
+/*
+ * A largura máxima existe para a linha de texto não passar de ~90 caracteres em
+ * monitores largos. O container é do layout, não das páginas: assim toda tela
+ * nasce com a mesma medida e o mesmo respiro.
+ */
+.default-layout__container {
+    max-width: var(--app-content-max-width);
+    padding: var(--app-gutter);
+}
+
+@media (max-width: 60rem) {
+    .default-layout {
+        flex-direction: column;
+    }
+
+    .default-layout__container {
+        padding: var(--app-gutter-sm);
+    }
 }
 </style>

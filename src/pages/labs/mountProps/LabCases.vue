@@ -29,12 +29,24 @@ import LabShell from "@/features/lab/components/LabShell.vue"
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    margin: 0;
     padding-left: 1.25rem;
 }
 
+.lab-cases__item {
+    padding: 1rem 1.25rem;
+    background: var(--p-content-background);
+    border: 1px solid var(--p-content-border-color);
+    border-radius: var(--p-border-radius-lg);
+}
+
+.lab-cases__item::marker {
+    font-weight: 600;
+    color: var(--p-text-muted-color);
+}
+
 .lab-cases__description {
-    margin: 0.25rem 0 0;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
     color: var(--p-text-muted-color);
 }
 </style>
