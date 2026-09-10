@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue"
 
-import PipeSelect from "@/components/PipeSelect/PipeSelect.vue"
+import BaseSelect from "@/components/BaseSelect/BaseSelect.vue"
 import { useLabProgressStore } from "@/store/pinia/modules/labProgress.ts"
 import { LAB_STATUS_OPTIONS } from "@/services/lab/enums/options.ts"
 import type { LabStatusEnum } from "@/services/lab/enums/index.ts"
@@ -19,7 +19,7 @@ const status = computed<string>({
 </script>
 
 <template>
-    <pipe-select
+    <base-select
         v-model="status"
         class="lab-status-select"
         :options="LAB_STATUS_OPTIONS"

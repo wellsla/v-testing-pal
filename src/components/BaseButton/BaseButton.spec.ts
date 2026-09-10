@@ -2,11 +2,11 @@ import { mount } from "@vue/test-utils"
 import PrimeVue from "primevue/config"
 import { describe, expect, it } from "vitest"
 
-import PipeButton from "@/components/PipeButton/PipeButton.vue"
+import BaseButton from "@/components/BaseButton/BaseButton.vue"
 import { primeVueOptions } from "@/plugins/primevue.ts"
 
-function mountPipeButton(props: Record<string, unknown> = {}, slots: Record<string, string> = {}) {
-    return mount(PipeButton, {
+function mountBaseButton(props: Record<string, unknown> = {}, slots: Record<string, string> = {}) {
+    return mount(BaseButton, {
         props: { label: "Salvar", ...props },
         slots,
         global: {
@@ -15,31 +15,31 @@ function mountPipeButton(props: Record<string, unknown> = {}, slots: Record<stri
     })
 }
 
-describe("PipeButton", () => {
+describe("BaseButton", () => {
     it("mostra o label na tela", () => {
-        const wrapper = mountPipeButton()
+        const wrapper = mountBaseButton()
 
-        expect(wrapper.get(".pipe-button").text()).toContain("Salvar")
+        expect(wrapper.get(".base-button").text()).toContain("Salvar")
     })
 
     it("emite click quando pressionado", async () => {
-        const wrapper = mountPipeButton()
+        const wrapper = mountBaseButton()
 
-        await wrapper.get(".pipe-button").trigger("click")
+        await wrapper.get(".base-button").trigger("click")
 
         expect(wrapper.emitted("click")).toHaveLength(1)
     })
 
     it("não emite click quando desabilitado", async () => {
-        const wrapper = mountPipeButton({ disabled: true })
+        const wrapper = mountBaseButton({ disabled: true })
 
-        await wrapper.get(".pipe-button").trigger("click")
+        await wrapper.get(".base-button").trigger("click")
 
         expect(wrapper.emitted("click")).toBeUndefined()
     })
 
     it("renderiza o conteúdo do slot no lugar do label", () => {
-        const wrapper = mountPipeButton({}, { default: "<span>Conteudo customizado</span>" })
+        const wrapper = mountBaseButton({}, { default: "<span>Conteudo customizado</span>" })
 
         expect(wrapper.text()).toContain("Conteudo customizado")
     })

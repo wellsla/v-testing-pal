@@ -8,7 +8,7 @@
   "editor.codeActionsOnSave": {
     "source.fixAll": "explicit"
   },
-  // Sem Prettier: a formatacao vem do ESLint (@stylistic), como no piperun-dev.
+  // Sem Prettier: a formatacao vem do ESLint (@stylistic).
   "editor.formatOnSave": false,
 
   // TypeScript Native Preview (tsgo / TS 7) nao carrega TS server plugins,

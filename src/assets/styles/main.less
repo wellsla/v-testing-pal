@@ -1,11 +1,27 @@
-/*
- * Estilo global mínimo. Tudo que for de componente vive em <style scoped> com
- * classes BEM, e os valores vêm dos design tokens do tema (--p-*), como no
- * piperun-dev. Este arquivo só normaliza o documento, define as medidas de
- * layout compartilhadas e trata o que é global por natureza (foco, links).
- */
+@import "@/assets/styles/variables.less";
+@import "@/assets/styles/utilities.less";
+
+// Estilo global mínimo. Este arquivo normaliza o documento, publica as medidas
+// de layout e trata o que é global por natureza (foco, links, code). Formas e
+// espaçamentos reusados moram em utilities.less; o que sobra, e só o que sobra,
+// vive no `<style lang="less" scoped>` do componente, em classes BEM.
 
 :root {
+    /*
+     * O tema Aura troca os tokens --p-* sozinho conforme prefers-color-scheme.
+     * Declarar color-scheme aqui põe o resto da página no mesmo sinal: sem isso,
+     * metade da tela seguia o sistema e a outra metade ficava presa no claro,
+     * com texto branco sobre fundo claro.
+     */
+    color-scheme: light dark;
+
+    /*
+     * Fundo da página. Precisa ser um degrau abaixo de --p-content-background
+     * (a cor dos cards) nos dois temas, e a escala --p-surface-* não serve: ela
+     * alterna entre paletas (slate/zinc), não entre claro e escuro.
+     */
+    --app-ground: light-dark(#f8fafc, #101013);
+
     /* Medidas do chrome da aplicação, usadas por layout e páginas. */
     --app-sidebar-width: 16rem;
     --app-content-max-width: 68rem;
@@ -31,7 +47,7 @@ body {
     font-size: 0.9375rem;
     line-height: 1.55;
     color: var(--p-text-color);
-    background: var(--p-surface-50);
+    background: var(--app-ground);
     -webkit-font-smoothing: antialiased;
 }
 
@@ -71,7 +87,7 @@ code {
     line-height: inherit;
     white-space: nowrap;
     color: var(--p-text-color);
-    background: var(--p-surface-100);
+    background: var(--p-content-hover-background);
     border: 1px solid var(--p-content-border-color);
     border-radius: var(--p-border-radius-sm);
     padding: 0 0.35em;

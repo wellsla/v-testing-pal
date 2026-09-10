@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite"
 
-import PipeTag from "@/components/PipeTag/PipeTag.vue"
+import BaseTag from "@/components/BaseTag/BaseTag.vue"
 
 const meta = {
-    title: "Componentes/PipeTag",
-    component: PipeTag,
+    title: "Componentes/BaseTag",
+    component: BaseTag,
     tags: ["autodocs"],
     parameters: {
         docs: { description: { component: "Etiqueta de estado. O texto deve ser substantivo, nunca verbo." } },
@@ -23,7 +23,7 @@ const meta = {
         },
     },
     args: { value: "Vitest" },
-} satisfies Meta<typeof PipeTag>
+} satisfies Meta<typeof BaseTag>
 
 export default meta
 type Story = StoryObj<typeof meta>

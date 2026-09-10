@@ -2,7 +2,7 @@ import { createApp } from "vue"
 
 import App from "@/App.vue"
 import { registerPlugins } from "@/plugins/index.ts"
-import "@/assets/styles/main.css"
+import "@/assets/styles/main.less"
 
 /**
  * Em desenvolvimento o MSW responde por toda a API: não há backend neste

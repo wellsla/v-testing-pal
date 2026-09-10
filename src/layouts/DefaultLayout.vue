@@ -5,10 +5,10 @@ import AppSidebar from "@/layouts/components/AppSidebar.vue"
 </script>
 
 <template>
-    <div class="default-layout">
+    <div class="default-layout d-flex">
         <app-sidebar />
 
-        <main class="default-layout__content">
+        <main class="default-layout__content flex-1 min-w-0">
             <div class="default-layout__container">
                 <router-view />
             </div>
@@ -16,34 +16,31 @@ import AppSidebar from "@/layouts/components/AppSidebar.vue"
     </div>
 </template>
 
-<style scoped>
-.default-layout {
-    display: flex;
-    min-height: 100vh;
-}
+<style lang="less" scoped>
+@import "@/assets/styles/variables.less";
 
-.default-layout__content {
-    flex: 1;
-    min-width: 0;
+.default-layout {
+    min-height: 100vh;
 }
 
 /*
  * A largura máxima existe para a linha de texto não passar de ~90 caracteres em
  * monitores largos. O container é do layout, não das páginas: assim toda tela
- * nasce com a mesma medida e o mesmo respiro.
+ * nasce com a mesma medida e o mesmo respiro. O padding fica aqui, e não numa
+ * utilitária, porque muda com o breakpoint.
  */
 .default-layout__container {
     max-width: var(--app-content-max-width);
-    padding: var(--app-gutter);
+    padding: @size-xxl;
 }
 
-@media (max-width: 60rem) {
+@media (max-width: @breakpoint-md) {
     .default-layout {
         flex-direction: column;
     }
 
     .default-layout__container {
-        padding: var(--app-gutter-sm);
+        padding: @size-xl;
     }
 }
 </style>

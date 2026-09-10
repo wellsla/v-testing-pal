@@ -47,18 +47,18 @@ describe("AppSidebar", () => {
     it("marca como ativo o item da rota atual", async () => {
         const wrapper = await mountAppSidebar("/labs/mount-props")
 
-        expect(wrapper.get("[pipe-test-id=\"nav-lab-mount-props\"]").attributes("aria-current")).toBe("page")
+        expect(wrapper.get("[data-testid=\"nav-lab-mount-props\"]").attributes("aria-current")).toBe("page")
     })
 
     it("não marca como ativo um item de outra rota", async () => {
         const wrapper = await mountAppSidebar("/catalog")
 
-        expect(wrapper.get("[pipe-test-id=\"nav-lab-mount-props\"]").attributes("aria-current")).toBeUndefined()
+        expect(wrapper.get("[data-testid=\"nav-lab-mount-props\"]").attributes("aria-current")).toBeUndefined()
     })
 
     it("mantém o lab marcado enquanto o usuário está nos casos de uso dele", async () => {
         const wrapper = await mountAppSidebar("/labs/mount-props/cases")
 
-        expect(wrapper.get("[pipe-test-id=\"nav-lab-mount-props\"]").attributes("aria-current")).toBe("page")
+        expect(wrapper.get("[data-testid=\"nav-lab-mount-props\"]").attributes("aria-current")).toBe("page")
     })
 })

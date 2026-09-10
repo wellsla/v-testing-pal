@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite"
 
-import PipeSelect from "@/components/PipeSelect/PipeSelect.vue"
+import BaseSelect from "@/components/BaseSelect/BaseSelect.vue"
 import { LAB_STATUS_OPTIONS } from "@/services/lab/enums/options.ts"
 
 const meta = {
-    title: "Componentes/PipeSelect",
-    component: PipeSelect,
+    title: "Componentes/BaseSelect",
+    component: BaseSelect,
     tags: ["autodocs"],
     parameters: {
         docs: { description: { component: "Seleção única. Recebe as opções já no formato label/value." } },
@@ -32,7 +32,7 @@ const meta = {
         ariaLabel: "Status do lab",
         options: LAB_STATUS_OPTIONS,
     },
-} satisfies Meta<typeof PipeSelect>
+} satisfies Meta<typeof BaseSelect>
 
 export default meta
 type Story = StoryObj<typeof meta>

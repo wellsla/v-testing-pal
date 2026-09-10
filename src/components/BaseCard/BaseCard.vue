@@ -3,7 +3,7 @@ import PrimeCard from "primevue/card"
 </script>
 
 <template>
-    <prime-card class="pipe-card">
+    <prime-card class="base-card">
         <template
             v-if="$slots.title"
             #title

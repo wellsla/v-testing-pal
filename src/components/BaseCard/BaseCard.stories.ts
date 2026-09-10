@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite"
 
-import PipeCard from "@/components/PipeCard/PipeCard.vue"
+import BaseCard from "@/components/BaseCard/BaseCard.vue"
 
 const meta = {
-    title: "Componentes/PipeCard",
-    component: PipeCard,
+    title: "Componentes/BaseCard",
+    component: BaseCard,
     tags: ["autodocs"],
     parameters: {
         docs: {
@@ -13,7 +13,7 @@ const meta = {
             },
         },
     },
-} satisfies Meta<typeof PipeCard>
+} satisfies Meta<typeof BaseCard>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -21,12 +21,12 @@ type Story = StoryObj<typeof meta>
 export const Padrao: Story = {
     name: "Padrão",
     render: () => ({
-        components: { PipeCard },
+        components: { BaseCard },
         template: `
-            <pipe-card>
+            <base-card>
                 <template #title>mount() e props</template>
                 <template #content>Montar um componente e passar props.</template>
-            </pipe-card>
+            </base-card>
         `,
     }),
 }

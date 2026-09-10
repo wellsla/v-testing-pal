@@ -7,16 +7,16 @@ import LabShell from "@/features/lab/components/LabShell.vue"
         slug="mount-props"
         variant="cases"
     >
-        <ol class="lab-cases">
-            <li class="lab-cases__item">
+        <ol class="lab-cases d-flex flex-column gap-md">
+            <li class="lab-cases__item surface-card p-lg">
                 <strong>Card de produto no checkout</strong>
-                <p class="lab-cases__description">
+                <p class="lab-cases__description fs-md text-muted m-t-xs">
                     O card recebe nome, preço e um selo opcional de promoção. Monte com e sem o selo.
                 </p>
             </li>
-            <li class="lab-cases__item">
+            <li class="lab-cases__item surface-card p-lg">
                 <strong>Etiqueta de status vinda da API</strong>
-                <p class="lab-cases__description">
+                <p class="lab-cases__description fs-md text-muted m-t-xs">
                     A severidade da etiqueta depende do status recebido. Escreva um caso por status possível.
                 </p>
             </li>
@@ -24,29 +24,15 @@ import LabShell from "@/features/lab/components/LabShell.vue"
     </lab-shell>
 </template>
 
-<style scoped>
+<style lang="less" scoped>
+@import "@/assets/styles/variables.less";
+
 .lab-cases {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding-left: 1.25rem;
-}
+    padding-left: @size-xl;
 
-.lab-cases__item {
-    padding: 1rem 1.25rem;
-    background: var(--p-content-background);
-    border: 1px solid var(--p-content-border-color);
-    border-radius: var(--p-border-radius-lg);
-}
-
-.lab-cases__item::marker {
-    font-weight: 600;
-    color: var(--p-text-muted-color);
-}
-
-.lab-cases__description {
-    margin-top: 0.25rem;
-    font-size: 0.875rem;
-    color: var(--p-text-muted-color);
+    &__item::marker {
+        font-weight: @font-weight-semibold;
+        color: var(--p-text-muted-color);
+    }
 }
 </style>

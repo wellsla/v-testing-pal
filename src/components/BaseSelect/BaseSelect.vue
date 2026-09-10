@@ -16,7 +16,7 @@ defineEmits<{
 
 <template>
     <prime-select
-        class="pipe-select"
+        class="base-select"
         :model-value="modelValue"
         :options="options"
         option-label="label"

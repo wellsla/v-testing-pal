@@ -13,7 +13,7 @@ defineEmits<{
 
 <template>
     <prime-button
-        class="pipe-button"
+        class="base-button"
         :label="label"
         :disabled="disabled"
         @click="$emit('click', $event)"

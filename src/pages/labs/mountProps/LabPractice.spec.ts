@@ -3,7 +3,7 @@ import PrimeVue from "primevue/config"
 import { describe, expect, it } from "vitest"
 
 import LabPractice from "@/pages/labs/mountProps/LabPractice.vue"
-import PipeTag from "@/components/PipeTag/PipeTag.vue"
+import BaseTag from "@/components/BaseTag/BaseTag.vue"
 import { primeVueOptions } from "@/plugins/primevue.ts"
 
 // A página usa LabShell, que renderiza <router-link>. RouterLinkStub troca o
@@ -27,7 +27,7 @@ describe("LabPractice do lab mount-props", () => {
     it("renderiza a etiqueta com o valor inicial da prop", () => {
         const wrapper = mountLabPractice()
 
-        expect(wrapper.findComponent(PipeTag).props("value")).toBe("Vitest")
+        expect(wrapper.findComponent(BaseTag).props("value")).toBe("Vitest")
     })
 
     it("atualiza a etiqueta quando a prop muda pelo campo de texto", async () => {
@@ -35,8 +35,8 @@ describe("LabPractice do lab mount-props", () => {
 
         await wrapper.get(".lab-practice__input").setValue("Playwright")
 
-        expect(wrapper.findComponent(PipeTag).props("value")).toBe("Playwright")
-        expect(wrapper.get(".pipe-tag").text()).toContain("Playwright")
+        expect(wrapper.findComponent(BaseTag).props("value")).toBe("Playwright")
+        expect(wrapper.get(".base-tag").text()).toContain("Playwright")
     })
 
     it("oferece o link para os casos de uso", () => {

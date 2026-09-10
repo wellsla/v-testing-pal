@@ -3,7 +3,7 @@ import PrimeVue from "primevue/config"
 import { describe, expect, it } from "vitest"
 
 import CatalogIndex from "@/pages/catalog/CatalogIndex.vue"
-import PipeCard from "@/components/PipeCard/PipeCard.vue"
+import BaseCard from "@/components/BaseCard/BaseCard.vue"
 import { primeVueOptions } from "@/plugins/primevue.ts"
 import { LABS } from "@/shared/variables/LabsVariables.ts"
 
@@ -20,7 +20,7 @@ describe("CatalogIndex", () => {
     it("renderiza exatamente um card por lab do registry", () => {
         const wrapper = mountCatalogIndex()
 
-        expect(wrapper.findAllComponents(PipeCard)).toHaveLength(LABS.length)
+        expect(wrapper.findAllComponents(BaseCard)).toHaveLength(LABS.length)
     })
 
     it("mostra o título e o resumo de cada lab", () => {

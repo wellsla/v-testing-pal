@@ -9,10 +9,10 @@ import pluginOxlint from "eslint-plugin-oxlint"
 import stylistic from "@stylistic/eslint-plugin"
 
 /*
- * Não há Prettier aqui, de propósito: o piperun-dev formata pelo ESLint
- * (@stylistic + eslint-plugin-vue), e o Prettier colapsa atributos de template
- * numa linha só, quebrando a regra de 1 atributo por linha do time. O `pnpm lint`
- * é, portanto, também o formatador.
+ * Não há Prettier aqui, de propósito: quem formata é o ESLint (@stylistic +
+ * eslint-plugin-vue). O Prettier colapsa atributos de template numa linha só,
+ * quebrando a regra de 1 atributo por linha. O `pnpm lint` é, portanto, também
+ * o formatador.
  */
 export default defineConfigWithVueTs(
     {
@@ -32,8 +32,8 @@ export default defineConfigWithVueTs(
         "**/storybook-static/**",
     ]),
 
-    // flat/recommended (e não flat/essential) porque é o preset do piperun-dev:
-    // é dele que vêm kebab-case no template e 1 atributo por linha.
+    // flat/recommended (e não flat/essential): é dele que vêm as regras de
+    // kebab-case no template e de 1 atributo por linha.
     ...pluginVue.configs["flat/recommended"],
     vueTsConfigs.recommended,
 

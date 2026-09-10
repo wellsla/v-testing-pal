@@ -1,4 +1,4 @@
-# Espelha front/.editorconfig do piperun-dev: 4 espacos, LF, UTF-8.
+# 4 espacos, LF, UTF-8.
 root = true
 
 [*]

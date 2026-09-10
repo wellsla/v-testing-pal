@@ -15,9 +15,9 @@ const lab = computed(() => LABS.find((item) => item.slug === props.slug))
 <template>
     <section
         v-if="lab"
-        class="lab-shell"
+        class="lab-shell d-flex flex-column gap-xl"
     >
-        <nav class="lab-shell__breadcrumb">
+        <nav class="lab-shell__breadcrumb fs-sm text-muted">
             <router-link to="/catalog">
                 Catálogo
             </router-link>
@@ -25,29 +25,29 @@ const lab = computed(() => LABS.find((item) => item.slug === props.slug))
             <span v-if="variant === 'cases'"> / Casos de uso</span>
         </nav>
 
-        <header class="lab-shell__header">
+        <header class="lab-shell__header d-flex align-items-start justify-content-between gap-xl border-b p-b-lg">
             <div>
-                <h1 class="lab-shell__title">
+                <h1 class="lab-shell__title fs-xl fw-bold text-tight">
                     {{ lab.title }}
                 </h1>
-                <p class="lab-shell__summary">
+                <p class="lab-shell__summary text-muted m-t-xs">
                     {{ lab.summary }}
                 </p>
-                <p class="lab-shell__doc-section">
+                <p class="lab-shell__doc-section text-eyebrow m-t-sm">
                     {{ lab.docSection }}
                 </p>
             </div>
 
             <router-link
                 v-if="variant === 'practice'"
-                class="lab-shell__switch lab-shell__switch--forward"
+                class="lab-shell__switch lab-shell__switch--forward flex-shrink-0 fs-md fw-medium text-nowrap rounded-md"
                 :to="`/labs/${lab.slug}/cases`"
             >
                 Casos de uso
             </router-link>
             <router-link
                 v-else
-                class="lab-shell__switch lab-shell__switch--back"
+                class="lab-shell__switch lab-shell__switch--back flex-shrink-0 fs-md fw-medium text-nowrap rounded-md"
                 :to="`/labs/${lab.slug}`"
             >
                 Voltar à prática
@@ -59,92 +59,45 @@ const lab = computed(() => LABS.find((item) => item.slug === props.slug))
 
     <p
         v-else
-        class="lab-shell__not-found"
+        class="lab-shell__not-found text-muted p-xxl"
     >
         Não foi possível encontrar o lab {{ slug }}
     </p>
 </template>
 
-<style scoped>
+<style lang="less" scoped>
+@import "@/assets/styles/variables.less";
+
 .lab-shell {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+    &__breadcrumb a:hover {
+        color: var(--p-primary-color);
+    }
+
+    &__switch {
+        padding: @size-xs @size-md;
+        color: var(--p-primary-color);
+        background: color-mix(in srgb, var(--p-primary-color) 14%, transparent);
+        transition: background-color 0.15s ease;
+
+        &:hover {
+            background: color-mix(in srgb, var(--p-primary-color) 22%, transparent);
+        }
+
+        /*
+         * As setas são decoração: moram no CSS para não entrar em wrapper.text()
+         * nem no nome acessível do link.
+         */
+        &--forward::after {
+            content: " \2192";
+        }
+
+        &--back::before {
+            content: "\2190 ";
+        }
+    }
 }
 
-.lab-shell__breadcrumb {
-    font-size: 0.8125rem;
-    color: var(--p-text-muted-color);
-}
-
-.lab-shell__breadcrumb a:hover {
-    color: var(--p-primary-color);
-}
-
-.lab-shell__header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--p-content-border-color);
-}
-
-.lab-shell__title {
-    font-size: 1.625rem;
-    font-weight: 650;
-    letter-spacing: -0.02em;
-}
-
-.lab-shell__summary {
-    margin-top: 0.25rem;
-    color: var(--p-text-muted-color);
-}
-
-/* Origem do conteúdo na documentação: informação de apoio, peso visual menor. */
-.lab-shell__doc-section {
-    margin-top: 0.5rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    color: var(--p-text-muted-color);
-}
-
-.lab-shell__switch {
-    flex-shrink: 0;
-    padding: 0.4375rem 0.875rem;
-    font-size: 0.875rem;
-    font-weight: 550;
-    white-space: nowrap;
-    color: var(--p-primary-color);
-    background: var(--p-primary-50);
-    border-radius: var(--p-border-radius-md);
-    transition: background-color 0.15s ease;
-}
-
-.lab-shell__switch:hover {
-    background: var(--p-primary-100);
-}
-
-/*
- * As setas são decoração: moram no CSS para não entrar em wrapper.text() nem no
- * nome acessível do link.
- */
-.lab-shell__switch--forward::after {
-    content: " \2192";
-}
-
-.lab-shell__switch--back::before {
-    content: "\2190 ";
-}
-
-.lab-shell__not-found {
-    padding: 2rem;
-    color: var(--p-text-muted-color);
-}
-
-@media (max-width: 40rem) {
+@media (max-width: @breakpoint-sm) {
     .lab-shell__header {
         flex-direction: column;
         align-items: flex-start;

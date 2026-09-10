@@ -36,13 +36,6 @@ export default defineConfig({
         /* Base URL to use in actions like `await page.goto('/')`. */
         baseURL: process.env.CI ? "http://127.0.0.1:4173" : "http://127.0.0.1:5173",
 
-        /*
-     * O piperun-dev marca elementos com `pipe-test-id` (ADR-0004), nao com
-     * `data-testid`. Apontar getByTestId para o mesmo atributo mantem o habito
-     * transferivel: o seletor escrito aqui e o mesmo que se escreve la.
-     */
-        testIdAttribute: "pipe-test-id",
-
         /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
         trace: "on-first-retry",
 

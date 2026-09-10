@@ -4,7 +4,7 @@ import PrimeVue from "primevue/config"
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 
 import LabStatusSelect from "@/features/lab/components/LabStatusSelect.vue"
-import PipeSelect from "@/components/PipeSelect/PipeSelect.vue"
+import BaseSelect from "@/components/BaseSelect/BaseSelect.vue"
 import { primeVueOptions } from "@/plugins/primevue.ts"
 import { matchMediaStub } from "@/shared/testing/matchMediaStub.ts"
 import { useLabProgressStore } from "@/store/pinia/modules/labProgress.ts"
@@ -39,13 +39,13 @@ describe("LabStatusSelect", () => {
     it("começa no status atual do lab na store", () => {
         const wrapper = mountLabStatusSelect()
 
-        expect(wrapper.findComponent(PipeSelect).props("modelValue")).toBe(LabStatusEnum.TODO)
+        expect(wrapper.findComponent(BaseSelect).props("modelValue")).toBe(LabStatusEnum.TODO)
     })
 
     it("grava na store o status escolhido", async () => {
         const wrapper = mountLabStatusSelect()
 
-        await wrapper.findComponent(PipeSelect).vm.$emit("update:modelValue", LabStatusEnum.DONE)
+        await wrapper.findComponent(BaseSelect).vm.$emit("update:modelValue", LabStatusEnum.DONE)
 
         expect(useLabProgressStore().statusOf("mount-props")).toBe(LabStatusEnum.DONE)
     })
@@ -53,7 +53,7 @@ describe("LabStatusSelect", () => {
     it("oferece as três opções de status em pt-BR", () => {
         const wrapper = mountLabStatusSelect()
 
-        expect(wrapper.findComponent(PipeSelect).props("options")).toEqual([
+        expect(wrapper.findComponent(BaseSelect).props("options")).toEqual([
             { label: "A fazer", value: "todo" },
             { label: "Estudando", value: "doing" },
             { label: "Concluído", value: "done" },

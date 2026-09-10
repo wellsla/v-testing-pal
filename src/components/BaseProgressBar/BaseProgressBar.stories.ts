@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite"
 
-import PipeProgressBar from "@/components/PipeProgressBar/PipeProgressBar.vue"
+import BaseProgressBar from "@/components/BaseProgressBar/BaseProgressBar.vue"
 
 const meta = {
-    title: "Componentes/PipeProgressBar",
-    component: PipeProgressBar,
+    title: "Componentes/BaseProgressBar",
+    component: BaseProgressBar,
     tags: ["autodocs"],
     parameters: {
         docs: { description: { component: "Barra de progresso percentual." } },
@@ -17,7 +17,7 @@ const meta = {
         },
     },
     args: { value: 40 },
-} satisfies Meta<typeof PipeProgressBar>
+} satisfies Meta<typeof BaseProgressBar>
 
 export default meta
 type Story = StoryObj<typeof meta>

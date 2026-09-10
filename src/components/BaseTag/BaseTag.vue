@@ -9,7 +9,7 @@ defineProps<{
 
 <template>
     <prime-tag
-        class="pipe-tag"
+        class="base-tag"
         :value="value"
         :severity="severity"
     />

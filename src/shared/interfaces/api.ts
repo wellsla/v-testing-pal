@@ -1,4 +1,4 @@
-/** Envelope de coleção da API do PipeRun, reproduzido aqui para treinar o mesmo shape. */
+/** Envelope de coleção da API: a lista vem em `data`, a paginação em `meta`. */
 export interface CollectionResponseInterface<T> {
     data: T
     meta?: {

@@ -6,7 +6,7 @@ const API_BASE_URL = import.meta.env.VITE_API_URL ?? "/api/"
 
 /**
  * Handlers compartilhados pelo worker do navegador e pelo server dos testes.
- * Espelham o envelope da API do PipeRun: coleção em `data`, item também em `data`.
+ * Respondem no mesmo envelope da API: coleção em `data`, item também em `data`.
  */
 export const handlers = [
     mswHttp.get(`${API_BASE_URL}labs`, ({ request }) => {

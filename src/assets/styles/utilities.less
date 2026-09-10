@@ -1,0 +1,211 @@
+@import "@/assets/styles/variables.less";
+
+// Classes utilitárias globais. Só o que se repete de fato no projeto:
+// espaçamento, flexbox, tipografia de apoio e as poucas formas reusadas
+// (superfície de card, pílula).
+//
+// Regra de uso: se existe utilitário para o efeito, use o utilitário no template.
+// `<style lang="less" scoped>` fica para o que é pontual daquele componente —
+// pseudo-elemento, media query própria, um valor que só aquela tela tem.
+
+@spacing-sizes: {
+    none: 0;
+    xs: @size-xs;
+    sm: @size-sm;
+    md: @size-md;
+    lg: @size-lg;
+    xl: @size-xl;
+    xxl: @size-xxl;
+};
+
+@font-weights: {
+    normal: @font-weight-normal;
+    medium: @font-weight-medium;
+    semibold: @font-weight-semibold;
+    bold: @font-weight-bold;
+};
+
+@font-sizes: {
+    xs: @font-size-xs;
+    sm: @font-size-sm;
+    md: @font-size-md;
+    lg: @font-size-lg;
+    xl: @font-size-xl;
+};
+
+@radius-sizes: {
+    sm: @radius-sm;
+    md: @radius-md;
+    lg: @radius-lg;
+    pill: @radius-pill;
+};
+
+// ESPAÇAMENTO
+each(@spacing-sizes, {
+    .p-@{key} {
+        padding: @value !important;
+    }
+    .p-x-@{key} {
+        padding-left: @value !important;
+        padding-right: @value !important;
+    }
+    .p-y-@{key} {
+        padding-top: @value !important;
+        padding-bottom: @value !important;
+    }
+    .p-t-@{key} {
+        padding-top: @value !important;
+    }
+    .p-b-@{key} {
+        padding-bottom: @value !important;
+    }
+    .m-t-@{key} {
+        margin-top: @value !important;
+    }
+    .m-b-@{key} {
+        margin-bottom: @value !important;
+    }
+    .gap-@{key} {
+        gap: @value !important;
+    }
+});
+
+// DISPLAY E FLEXBOX
+.d-flex {
+    display: flex !important;
+}
+
+.d-grid {
+    display: grid !important;
+}
+
+.d-block {
+    display: block !important;
+}
+
+.flex-column {
+    flex-direction: column !important;
+}
+
+.flex-wrap {
+    flex-wrap: wrap !important;
+}
+
+.flex-1 {
+    flex: 1 !important;
+}
+
+.flex-shrink-0 {
+    flex-shrink: 0 !important;
+}
+
+.align-items-start {
+    align-items: flex-start !important;
+}
+
+.align-items-center {
+    align-items: center !important;
+}
+
+.align-items-baseline {
+    align-items: baseline !important;
+}
+
+.justify-content-between {
+    justify-content: space-between !important;
+}
+
+.align-self-start {
+    align-self: flex-start !important;
+}
+
+// DIMENSÃO
+.w-100 {
+    width: 100% !important;
+}
+
+.h-100 {
+    height: 100% !important;
+}
+
+.min-w-0 {
+    min-width: 0 !important;
+}
+
+// TIPOGRAFIA
+each(@font-sizes, {
+    .fs-@{key} {
+        font-size: @value !important;
+    }
+});
+
+each(@font-weights, {
+    .fw-@{key} {
+        font-weight: @value !important;
+    }
+});
+
+.text-muted {
+    color: var(--p-text-muted-color) !important;
+}
+
+.text-primary {
+    color: var(--p-primary-color) !important;
+}
+
+.text-nowrap {
+    white-space: nowrap !important;
+}
+
+.text-tabular {
+    font-variant-numeric: tabular-nums !important;
+}
+
+// Rótulo de apoio em caixa alta, usado em eyebrow e cabeçalho de bloco.
+.text-eyebrow {
+    font-size: @font-size-xs !important;
+    font-weight: @font-weight-semibold !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: var(--p-text-muted-color) !important;
+}
+
+.text-tight {
+    letter-spacing: -0.02em !important;
+}
+
+// LISTAS
+.list-unstyled {
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+// FORMAS
+each(@radius-sizes, {
+    .rounded-@{key} {
+        border-radius: @value !important;
+    }
+});
+
+.border {
+    border: 1px solid var(--p-content-border-color) !important;
+}
+
+.border-b {
+    border-bottom: 1px solid var(--p-content-border-color) !important;
+}
+
+// Superfície padrão de card: fundo, borda e raio numa classe só, porque a
+// combinação se repete em toda tela.
+.surface-card {
+    background: var(--p-content-background) !important;
+    border: 1px solid var(--p-content-border-color) !important;
+    border-radius: @radius-lg !important;
+}
+
+// Variante de destaque suave, para blocos de apoio dentro de uma tela.
+.surface-subtle {
+    background: var(--p-content-hover-background) !important;
+    border: 1px solid var(--p-content-border-color) !important;
+    border-radius: @radius-lg !important;
+}

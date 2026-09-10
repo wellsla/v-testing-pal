@@ -8,7 +8,7 @@ defineProps<{
 
 <template>
     <prime-progress-bar
-        class="pipe-progress-bar"
+        class="base-progress-bar"
         :value="value"
     />
 </template>

@@ -3,7 +3,7 @@ import { setup } from "@storybook/vue3-vite"
 import PrimeVue from "primevue/config"
 
 import { primeVueOptions } from "../src/plugins/primevue"
-import "../src/assets/styles/main.css"
+import "../src/assets/styles/main.less"
 
 // O Storybook não passa pelos plugins do app, então instala o PrimeVue por conta
 // própria — reusando as mesmas opções, para que story, teste e aplicação vejam a

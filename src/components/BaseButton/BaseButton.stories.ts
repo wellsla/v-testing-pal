@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite"
 
-import PipeButton from "@/components/PipeButton/PipeButton.vue"
+import BaseButton from "@/components/BaseButton/BaseButton.vue"
 
 const meta = {
-    title: "Componentes/PipeButton",
-    component: PipeButton,
+    title: "Componentes/BaseButton",
+    component: BaseButton,
     tags: ["autodocs"],
     parameters: {
         docs: { description: { component: "Botão padrão da aplicação. Envolve o Button do PrimeVue." } },
@@ -22,7 +22,7 @@ const meta = {
         },
     },
     args: { label: "Salvar" },
-} satisfies Meta<typeof PipeButton>
+} satisfies Meta<typeof BaseButton>
 
 export default meta
 type Story = StoryObj<typeof meta>
