@@ -83,7 +83,7 @@ const percent = computed(() => (LABS.length === 0 ? 0 : (done.value / LABS.lengt
         transition: border-color 0.15s ease;
 
         &:hover {
-            border-color: var(--p-primary-color);
+            border-color: var(--app-color-primary);
         }
     }
 

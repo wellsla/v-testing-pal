@@ -1,5 +1,6 @@
 // Variáveis Less do projeto: medidas que se repetem em telas e utilitários.
-// Cor NUNCA entra aqui — cor vem dos design tokens do tema (var(--p-*)), que já
+// Cor NUNCA entra aqui — cor vem dos design tokens semânticos --app-color-*, que
+// são alimentados pelo tema ativo do Vuetify e respondem ao modo claro/escuro.
 // respondem ao tema claro e escuro.
 
 // ESPAÇAMENTOS
@@ -11,9 +12,9 @@
 @size-xxl: 32px;
 
 // RAIOS
-@radius-sm: var(--p-border-radius-sm);
-@radius-md: var(--p-border-radius-md);
-@radius-lg: var(--p-border-radius-lg);
+@radius-sm: var(--app-radius-sm);
+@radius-md: var(--app-radius-md);
+@radius-lg: var(--app-radius-lg);
 @radius-pill: 999px;
 
 // TIPOGRAFIA

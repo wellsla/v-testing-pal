@@ -38,21 +38,21 @@ const label = ref("Vitest")
         width: 16rem;
         padding: @size-sm @size-md;
         font: inherit;
-        font-size: var(--p-form-field-font-size);
+        font-size: @font-size-md;
         color: inherit;
-        background: var(--p-content-background);
-        border: 1px solid var(--p-content-border-color);
-        border-radius: var(--p-form-field-border-radius);
+        background: var(--app-color-surface);
+        border: 1px solid var(--app-color-border);
+        border-radius: var(--app-radius-md);
         transition: border-color 0.15s ease;
 
         &:hover {
-            border-color: var(--p-text-muted-color);
+            border-color: var(--app-color-text-muted);
         }
     }
 
     // O painel de resultado separa o que se digita do que se observa no teste.
     &__preview {
-        border-top: 1px dashed var(--p-content-border-color);
+        border-top: 1px dashed var(--app-color-border);
     }
 }
 </style>

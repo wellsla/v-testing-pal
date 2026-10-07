@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import PrimeButton from "primevue/button"
+import { VBtn } from "vuetify/components/VBtn"
 
 defineProps<{
     label: string
@@ -12,12 +12,12 @@ defineEmits<{
 </script>
 
 <template>
-    <prime-button
+    <v-btn
         class="base-button"
-        :label="label"
+        color="primary"
         :disabled="disabled"
         @click="$emit('click', $event)"
     >
-        <slot v-if="$slots.default" />
-    </prime-button>
+        <slot>{{ label }}</slot>
+    </v-btn>
 </template>

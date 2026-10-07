@@ -76,8 +76,8 @@ function isLabPage(slug: string): "page" | undefined {
 .app-sidebar {
     width: var(--app-sidebar-width);
     padding: @size-xl @size-lg;
-    background: var(--p-content-background);
-    border-right: 1px solid var(--p-content-border-color);
+    background: var(--app-color-surface);
+    border-right: 1px solid var(--app-color-border);
 
     /*
      * Fixa a navegação enquanto a tela rola: o catálogo cresce, a sidebar não.
@@ -103,23 +103,21 @@ function isLabPage(slug: string): "page" | undefined {
 
     &__link {
         padding: @size-xs @size-md;
-        border-radius: var(--p-navigation-item-border-radius);
+        border-radius: var(--app-radius-md);
         transition:
             background-color 0.15s ease,
             color 0.15s ease;
 
         &:hover {
-            background: var(--p-content-hover-background);
-            color: var(--p-text-hover-color);
+            background: var(--app-color-surface-hover);
+            color: var(--app-color-text);
         }
 
         &[aria-current="page"] {
             font-weight: @font-weight-semibold;
-            color: var(--p-primary-color);
+            color: var(--app-color-primary);
 
-            // Derivado da primária em vez de --p-primary-50: aquele tom é sempre
-            // claro e no tema escuro deixaria texto verde sobre fundo verde-claro.
-            background: color-mix(in srgb, var(--p-primary-color) 14%, transparent);
+            background: color-mix(in srgb, var(--app-color-primary) 14%, transparent);
         }
 
         /*
@@ -129,11 +127,11 @@ function isLabPage(slug: string): "page" | undefined {
         &--lab {
             margin-left: @size-md;
             padding-left: @size-md;
-            border-left: 2px solid var(--p-content-border-color);
-            border-radius: 0 var(--p-navigation-item-border-radius) var(--p-navigation-item-border-radius) 0;
+            border-left: 2px solid var(--app-color-border);
+            border-radius: 0 var(--app-radius-md) var(--app-radius-md) 0;
 
             &[aria-current="page"] {
-                border-left-color: var(--p-primary-color);
+                border-left-color: var(--app-color-primary);
             }
         }
     }
@@ -145,7 +143,7 @@ function isLabPage(slug: string): "page" | undefined {
         height: auto;
         position: static;
         border-right: none;
-        border-bottom: 1px solid var(--p-content-border-color);
+        border-bottom: 1px solid var(--app-color-border);
     }
 }
 </style>

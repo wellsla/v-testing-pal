@@ -7,7 +7,7 @@ const meta = {
     component: BaseButton,
     tags: ["autodocs"],
     parameters: {
-        docs: { description: { component: "Botão padrão da aplicação. Envolve o Button do PrimeVue." } },
+        docs: { description: { component: "Botão padrão da aplicação. Envolve o VBtn do Vuetify." } },
     },
     argTypes: {
         label: {

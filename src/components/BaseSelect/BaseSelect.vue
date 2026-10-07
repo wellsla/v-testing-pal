@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import PrimeSelect from "primevue/select"
+import { VSelect } from "vuetify/components/VSelect"
 
 import type { SelectOptionInterface } from "@/shared/interfaces/form.ts"
 
@@ -15,13 +15,29 @@ defineEmits<{
 </script>
 
 <template>
-    <prime-select
+    <v-select
         class="base-select"
         :model-value="modelValue"
-        :options="options"
-        option-label="label"
-        option-value="value"
-        :aria-label="ariaLabel"
-        @update:model-value="$emit('update:modelValue', $event)"
+        :items="options"
+        item-title="label"
+        item-value="value"
+        :label="ariaLabel"
+        density="compact"
+        hide-details
+        @update:model-value="(value) => $emit('update:modelValue', String(value))"
     />
 </template>
+
+<style scoped>
+/* Mantém o nome acessível via aria-labelledby sem repetir um label visual em cada linha. */
+.base-select :deep(.v-field-label) {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+</style>

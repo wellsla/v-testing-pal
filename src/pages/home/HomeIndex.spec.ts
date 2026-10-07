@@ -1,11 +1,10 @@
 import { mount, RouterLinkStub } from "@vue/test-utils"
 import { createPinia } from "pinia"
-import PrimeVue from "primevue/config"
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 
 import HomeIndex from "@/pages/home/HomeIndex.vue"
 import LabStatusSelect from "@/features/lab/components/LabStatusSelect.vue"
-import { primeVueOptions } from "@/plugins/primevue.ts"
+import { createAppVuetify } from "@/plugins/vuetify.ts"
 import { matchMediaStub } from "@/shared/testing/matchMediaStub.ts"
 import { useLabProgressStore } from "@/store/pinia/modules/labProgress.ts"
 import { LabStatusEnum } from "@/services/lab/enums/index.ts"
@@ -16,7 +15,7 @@ import { LABS } from "@/shared/variables/LabsVariables.ts"
 function mountHomeIndex() {
     return mount(HomeIndex, {
         global: {
-            plugins: [createPinia(), [PrimeVue, primeVueOptions]],
+            plugins: [createPinia(), createAppVuetify()],
             stubs: { RouterLink: RouterLinkStub },
         },
     })
@@ -25,7 +24,7 @@ function mountHomeIndex() {
 describe("HomeIndex", () => {
     // Sem isto, o "done" gravado num teste sobrevive no localStorage e o resumo
     // de progresso do teste seguinte começa sujo.
-    // O Select do PrimeVue consulta window.matchMedia no mounted; ver
+    // O tema do Vuetify consulta window.matchMedia; ver
     // src/shared/testing/matchMediaStub.ts.
     beforeAll(() => {
         vi.stubGlobal("matchMedia", matchMediaStub)

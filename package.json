@@ -10,6 +10,7 @@
     "test:unit": "vitest",
     "test:cov": "vitest run --coverage",
     "test:e2e": "playwright test",
+    "test-ui": "vitest --ui",
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
     "lint": "run-s \"lint:*\"",
@@ -19,12 +20,12 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "@primeuix/themes": "^3.0.0",
+    "@mdi/js": "^7.4.47",
     "axios": "^1.20.0",
     "pinia": "^4.0.3",
-    "primevue": "^5.0.1",
     "vue": "^3.5.42",
-    "vue-router": "^5.3.1"
+    "vue-router": "^5.3.1",
+    "vuetify": "^4.2.2"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^5.3.1",
@@ -41,6 +42,7 @@
     "@vitest/browser-playwright": "4.1.11",
     "@vitest/coverage-v8": "4.1.11",
     "@vitest/eslint-plugin": "^1.6.27",
+    "@vitest/ui": "4.1.11",
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/test-utils": "^2.5.0",
     "@vue/tsconfig": "^0.9.1",

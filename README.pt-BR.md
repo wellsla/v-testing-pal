@@ -7,7 +7,7 @@ app de produção: camadas por responsabilidade, camada de services, store Pinia
 design system e Storybook. O que se aprende aqui vale em código real, e não só num exemplo de
 tutorial — por isso as convenções abaixo são rígidas e o tooling as cobra.
 
-Stack: Vue 3.5, Vue Router 5, Pinia 4, PrimeVue 5, Vite 8, TypeScript 6, Vitest 4,
+Stack: Vue 3.5, Vue Router 5, Pinia 4, Vuetify 4, Vite 8, TypeScript 6, Vitest 4,
 Storybook 10, Playwright 1.63, MSW 2, Axios, Less.
 
 ## Instalação
@@ -17,15 +17,8 @@ Requer Node `^22.18.0 || >=24.12.0` e pnpm.
 ```sh
 pnpm install
 pnpm exec playwright install   # usado pelo projeto storybook do Vitest e pelo E2E
-cp .env.example .env.local     # cole aqui o seu token do PrimeVue
+cp .env.example .env.local     # preencha apenas se quiser alterar a URL da API
 ```
-
-O PrimeVue 5 verifica um token de licença no boot. Sem ele, registra
-`[PrimeUI] license is not configured` a cada mount **e injeta um banner vermelho fixo na
-aplicação**. Um token de comunidade é emitido por desenvolvedor em
-[primevue.org](https://primevue.org); `.env.local` é ignorado pelo git, então cada um usa o
-seu. O token é lido uma vez em `src/plugins/primevue.ts` e reaproveitado pelo app, pelos testes
-e pelo Storybook.
 
 ## Comandos
 
@@ -63,7 +56,7 @@ src/
     labs/mountProps/         #   LabPractice.vue e LabCases.vue
   plugins/
     http/                    # instância Axios usada por toda a camada de services
-    primevue.ts              # opções compartilhadas por app, testes e Storybook
+    vuetify.ts               # factory de tema compartilhada por app, testes e Storybook
   router/routes/             # Home.ts, Catalog.ts, Labs.ts
   services/
     lab/                     # LabService.ts + enums/{index,maps,options}.ts + interfaces/
@@ -103,7 +96,7 @@ pnpm test:unit -t "emite update"
 
 - Spec colocado ao lado do arquivo, sufixo `.spec.ts`. Nunca pastas espelhadas nem `.test.ts`.
 - Uma factory de mount no topo do arquivo; cada teste sobrescreve só o que precisa.
-- `mount` sempre, nunca `shallowMount`. PrimeVue sempre em `global.plugins`; Pinia **real**
+- `mount` sempre, nunca `shallowMount`. Vuetify sempre em `global.plugins`; Pinia **real**
   quando houver store.
 - Seletor por classe BEM, a mesma do `<style lang="less" scoped>`.
 - `describe` único, `it` descrevendo comportamento observável, Arrange/Act/Assert.
@@ -156,15 +149,13 @@ pnpm dlx msw init public
 
 ## Estilos
 
-- `<style lang="less" scoped>` com classes **BEM** e design tokens (`var(--p-*)`).
+- `<style lang="less" scoped>` com classes **BEM** e tokens semânticos (`var(--app-color-*)`).
 - Espaçamento, flexbox, tipografia de apoio e as formas reusadas (`surface-card`,
   `surface-subtle`, `rounded-*`) vêm de `src/assets/styles/utilities.less`. Use primeiro o
   utilitário; o bloco scoped é para o que é específico daquele componente.
-- A aplicação segue o `prefers-color-scheme` do sistema. Use só tokens semânticos
-  (`--p-content-background`, `--p-text-color`, `--p-text-muted-color`, …). Nunca
-  `--p-surface-N` ou `--p-primary-N`: aquelas escalas alternam entre paletas, não entre claro e
-  escuro, e ficam ilegíveis no tema escuro. Para um fundo tingido pela cor primária, derive com
-  `color-mix`.
+- A aplicação segue o `prefers-color-scheme` do sistema. O CSS da aplicação usa os aliases
+  semânticos `--app-color-*` declarados em `main.less`; os componentes do Vuetify consomem o
+  mesmo tema ativo. Para um fundo tingido pela cor primária, derive com `color-mix`.
 
 ## Lint e formatação
 

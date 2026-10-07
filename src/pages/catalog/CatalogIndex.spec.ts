@@ -1,16 +1,15 @@
 import { mount, RouterLinkStub } from "@vue/test-utils"
-import PrimeVue from "primevue/config"
 import { describe, expect, it } from "vitest"
 
 import CatalogIndex from "@/pages/catalog/CatalogIndex.vue"
 import BaseCard from "@/components/BaseCard/BaseCard.vue"
-import { primeVueOptions } from "@/plugins/primevue.ts"
+import { createAppVuetify } from "@/plugins/vuetify.ts"
 import { LABS } from "@/shared/variables/LabsVariables.ts"
 
 function mountCatalogIndex() {
     return mount(CatalogIndex, {
         global: {
-            plugins: [[PrimeVue, primeVueOptions]],
+            plugins: [createAppVuetify()],
             stubs: { RouterLink: RouterLinkStub },
         },
     })

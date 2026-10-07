@@ -1,11 +1,10 @@
 import { mount } from "@vue/test-utils"
 import { createPinia } from "pinia"
-import PrimeVue from "primevue/config"
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 
 import LabStatusSelect from "@/features/lab/components/LabStatusSelect.vue"
 import BaseSelect from "@/components/BaseSelect/BaseSelect.vue"
-import { primeVueOptions } from "@/plugins/primevue.ts"
+import { createAppVuetify } from "@/plugins/vuetify.ts"
 import { matchMediaStub } from "@/shared/testing/matchMediaStub.ts"
 import { useLabProgressStore } from "@/store/pinia/modules/labProgress.ts"
 import { LabStatusEnum } from "@/services/lab/enums/index.ts"
@@ -14,7 +13,7 @@ function mountLabStatusSelect(props: Record<string, unknown> = {}) {
     return mount(LabStatusSelect, {
         props: { slug: "mount-props", ...props },
         global: {
-            plugins: [createPinia(), [PrimeVue, primeVueOptions]],
+            plugins: [createPinia(), createAppVuetify()],
         },
     })
 }
@@ -22,7 +21,7 @@ function mountLabStatusSelect(props: Record<string, unknown> = {}) {
 describe("LabStatusSelect", () => {
     // A store lê o localStorage ao nascer. Sem limpar, o status gravado por um
     // teste vaza para o próximo e a ordem de execução passa a importar.
-    // O Select do PrimeVue consulta window.matchMedia no mounted; ver
+    // O tema do Vuetify consulta window.matchMedia; ver
     // src/shared/testing/matchMediaStub.ts.
     beforeAll(() => {
         vi.stubGlobal("matchMedia", matchMediaStub)

@@ -1,8 +1,7 @@
 /**
- * O jsdom não implementa window.matchMedia, e vários componentes do PrimeVue
- * (Select entre eles) chamam essa API no mounted para se adaptar ao viewport.
- * O stub responde sempre "não casa": nenhum teste deste projeto depende de
- * breakpoint.
+ * O jsdom não implementa window.matchMedia, usado pelo tema "system" do
+ * Vuetify. O stub responde sempre "não casa", portanto os testes usam o tema
+ * claro; nenhum deles depende do tema ou de breakpoint.
  *
  * Use com `vi.stubGlobal("matchMedia", matchMediaStub)` em `beforeAll` e
  * `vi.unstubAllGlobals()` em `afterAll` — nunca atribuindo direto em `window`,

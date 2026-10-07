@@ -75,7 +75,7 @@ const sections = computed(() => groupLabs(LABS))
         padding: 0 @size-xs;
         line-height: 22px;
         text-align: center;
-        background: var(--p-content-hover-background);
+        background: var(--app-color-surface-hover);
     }
 
     &__grid {
@@ -89,18 +89,17 @@ const sections = computed(() => groupLabs(LABS))
 
         &:hover {
             transform: translateY(-2px);
-            box-shadow: var(--p-overlay-popover-shadow);
+            box-shadow: var(--app-shadow-popover);
         }
 
-        // O Card do PrimeVue é o filho direto do link; a borda vem do tema, a altura daqui.
-        :deep(.p-card) {
+        // O card é o filho direto do link; a altura daqui mantém a grade alinhada.
+        :deep(.v-card) {
             height: 100%;
-            border: 1px solid var(--p-content-border-color);
             box-shadow: none;
         }
 
-        &:hover :deep(.p-card-title) {
-            color: var(--p-primary-color);
+        &:hover :deep(.v-card-title) {
+            color: var(--app-color-primary);
         }
     }
 }

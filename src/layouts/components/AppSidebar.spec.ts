@@ -1,10 +1,9 @@
 import { mount } from "@vue/test-utils"
 import { createMemoryHistory, createRouter } from "vue-router"
-import PrimeVue from "primevue/config"
 import { describe, expect, it } from "vitest"
 
 import AppSidebar from "@/layouts/components/AppSidebar.vue"
-import { primeVueOptions } from "@/plugins/primevue.ts"
+import { createAppVuetify } from "@/plugins/vuetify.ts"
 
 // AppSidebar usa useRoute(), que lê da injeção do router. Um global.mocks.$route
 // NÃO funcionaria aqui: aquele mock só alimenta this.$route da Options API.
@@ -24,7 +23,7 @@ async function mountAppSidebar(path: string) {
 
     return mount(AppSidebar, {
         global: {
-            plugins: [router, [PrimeVue, primeVueOptions]],
+            plugins: [router, createAppVuetify()],
         },
     })
 }

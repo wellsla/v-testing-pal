@@ -8,19 +8,20 @@
 
 :root {
     /*
-     * O tema Aura troca os tokens --p-* sozinho conforme prefers-color-scheme.
-     * Declarar color-scheme aqui põe o resto da página no mesmo sinal: sem isso,
-     * metade da tela seguia o sistema e a outra metade ficava presa no claro,
-     * com texto branco sobre fundo claro.
+     * O Vuetify publica as cores do tema como canais RGB. Estes aliases mantêm
+     * os estilos da aplicação independentes dos detalhes internos da biblioteca.
      */
-    color-scheme: light dark;
-
-    /*
-     * Fundo da página. Precisa ser um degrau abaixo de --p-content-background
-     * (a cor dos cards) nos dois temas, e a escala --p-surface-* não serve: ela
-     * alterna entre paletas (slate/zinc), não entre claro e escuro.
-     */
-    --app-ground: light-dark(#f8fafc, #101013);
+    --app-color-background: rgb(var(--v-theme-background));
+    --app-color-surface: rgb(var(--v-theme-surface));
+    --app-color-surface-hover: color-mix(in srgb, var(--app-color-text) 6%, var(--app-color-surface));
+    --app-color-text: rgb(var(--v-theme-on-background));
+    --app-color-text-muted: rgba(var(--v-theme-on-background), var(--v-medium-emphasis-opacity));
+    --app-color-primary: rgb(var(--v-theme-primary));
+    --app-color-border: rgba(var(--v-border-color), var(--v-border-opacity));
+    --app-shadow-popover: 0 6px 18px rgba(var(--v-shadow-color), 0.18);
+    --app-radius-sm: 4px;
+    --app-radius-md: 8px;
+    --app-radius-lg: 12px;
 
     /* Medidas do chrome da aplicação, usadas por layout e páginas. */
     --app-sidebar-width: 16rem;
@@ -46,8 +47,8 @@ body {
         sans-serif;
     font-size: 0.9375rem;
     line-height: 1.55;
-    color: var(--p-text-color);
-    background: var(--app-ground);
+    color: var(--app-color-text);
+    background: var(--app-color-background);
     -webkit-font-smoothing: antialiased;
 }
 
@@ -72,9 +73,9 @@ a {
  * anel só para quem navega por teclado.
  */
 :focus-visible {
-    outline: 2px solid var(--p-primary-color);
+    outline: 2px solid var(--app-color-primary);
     outline-offset: 2px;
-    border-radius: var(--p-border-radius-sm);
+    border-radius: var(--app-radius-sm);
 }
 
 code {
@@ -86,9 +87,9 @@ code {
      */
     line-height: inherit;
     white-space: nowrap;
-    color: var(--p-text-color);
-    background: var(--p-content-hover-background);
-    border: 1px solid var(--p-content-border-color);
-    border-radius: var(--p-border-radius-sm);
+    color: var(--app-color-text);
+    background: var(--app-color-surface-hover);
+    border: 1px solid var(--app-color-border);
+    border-radius: var(--app-radius-sm);
     padding: 0 0.35em;
 }

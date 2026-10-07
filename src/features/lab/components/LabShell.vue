@@ -70,17 +70,17 @@ const lab = computed(() => LABS.find((item) => item.slug === props.slug))
 
 .lab-shell {
     &__breadcrumb a:hover {
-        color: var(--p-primary-color);
+        color: var(--app-color-primary);
     }
 
     &__switch {
         padding: @size-xs @size-md;
-        color: var(--p-primary-color);
-        background: color-mix(in srgb, var(--p-primary-color) 14%, transparent);
+        color: var(--app-color-primary);
+        background: color-mix(in srgb, var(--app-color-primary) 14%, transparent);
         transition: background-color 0.15s ease;
 
         &:hover {
-            background: color-mix(in srgb, var(--p-primary-color) 22%, transparent);
+            background: color-mix(in srgb, var(--app-color-primary) 22%, transparent);
         }
 
         /*

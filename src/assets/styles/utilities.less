@@ -146,11 +146,11 @@ each(@font-weights, {
 });
 
 .text-muted {
-    color: var(--p-text-muted-color) !important;
+    color: var(--app-color-text-muted) !important;
 }
 
 .text-primary {
-    color: var(--p-primary-color) !important;
+    color: var(--app-color-primary) !important;
 }
 
 .text-nowrap {
@@ -167,7 +167,7 @@ each(@font-weights, {
     font-weight: @font-weight-semibold !important;
     letter-spacing: 0.06em !important;
     text-transform: uppercase !important;
-    color: var(--p-text-muted-color) !important;
+    color: var(--app-color-text-muted) !important;
 }
 
 .text-tight {
@@ -188,24 +188,24 @@ each(@radius-sizes, {
 });
 
 .border {
-    border: 1px solid var(--p-content-border-color) !important;
+    border: 1px solid var(--app-color-border) !important;
 }
 
 .border-b {
-    border-bottom: 1px solid var(--p-content-border-color) !important;
+    border-bottom: 1px solid var(--app-color-border) !important;
 }
 
 // Superfície padrão de card: fundo, borda e raio numa classe só, porque a
 // combinação se repete em toda tela.
 .surface-card {
-    background: var(--p-content-background) !important;
-    border: 1px solid var(--p-content-border-color) !important;
+    background: var(--app-color-surface) !important;
+    border: 1px solid var(--app-color-border) !important;
     border-radius: @radius-lg !important;
 }
 
 // Variante de destaque suave, para blocos de apoio dentro de uma tela.
 .surface-subtle {
-    background: var(--p-content-hover-background) !important;
-    border: 1px solid var(--p-content-border-color) !important;
+    background: var(--app-color-surface-hover) !important;
+    border: 1px solid var(--app-color-border) !important;
     border-radius: @radius-lg !important;
 }

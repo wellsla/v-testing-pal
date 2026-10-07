@@ -42,7 +42,7 @@ src/
 ├── services/       # {entity}/ no singular: Service + enums/ + interfaces/
 ├── shared/         # helpers/, interfaces/, variables/, testing/
 ├── store/pinia/modules/   # stores Pinia
-├── plugins/        # http (axios) e primevue
+├── plugins/        # http (axios) e vuetify
 ├── router/routes/  # um arquivo por módulo
 ├── mocks/          # handlers do MSW
 └── assets/styles/  # variables.less, utilities.less, main.less
@@ -67,19 +67,16 @@ guarda código de uma feature só.
   `XxxInterface`/`XxxParams`/`XxxData`, `XxxEnum`, `XXX_LABEL_MAP` em `enums/maps.ts`,
   `XXX_OPTIONS` em `enums/options.ts`, helper puro com sufixo `Helper` em `shared/helpers/`,
   rota nomeada `{módulo}.{feature}.{ação}`.
-- **CSS:** `<style lang="less" scoped>` com classes **BEM** e design tokens `var(--p-*)`.
+- **CSS:** `<style lang="less" scoped>` com classes **BEM** e tokens semânticos `var(--app-color-*)`.
   Sem Tailwind, sem hex/px cravado quando existe token.
 - **Utilitários primeiro:** espaçamento, flexbox, tipografia de apoio e as formas reusadas
   (`surface-card`, `surface-subtle`, `rounded-*`) vêm de `src/assets/styles/utilities.less`.
   Só o que é pontual daquele componente — pseudo-elemento, media query própria, um valor que
   só aquela tela tem — vai para o `<style lang="less" scoped>`. Não recrie no scoped o que já
   existe como utilitário.
-- **Tema claro e escuro:** a aplicação segue o `prefers-color-scheme` do sistema, e é o tema
-  Aura que troca os tokens. Use só tokens semânticos (`--p-content-background`,
-  `--p-content-hover-background`, `--p-text-color`, `--p-text-muted-color`,
-  `--p-content-border-color`). **Nunca** `--p-surface-N` nem `--p-primary-N`: aquelas escalas
-  alternam entre paletas, não entre claro e escuro, e produzem texto ilegível no tema escuro.
-  Para um fundo tingido pela cor primária, derive com `color-mix`.
+- **Tema claro e escuro:** a aplicação segue o `prefers-color-scheme` do sistema pelo tema
+  `system` do Vuetify. O CSS próprio usa apenas os aliases semânticos `--app-color-*`
+  declarados em `main.less`. Para um fundo tingido pela cor primária, derive com `color-mix`.
 - **Componentes:** `<script setup lang="ts">`, props para baixo, emits para cima. Sem Options
   API, sem mixins, sem `provide`/`inject` entre componentes de aplicação.
 
@@ -99,7 +96,7 @@ Regras de escrita:
   `tests/` ou qualquer árvore espelhando `src/`. Nunca `.test.ts`.
 - Uma **factory de mount** no topo do arquivo; cada teste chama a factory e sobrescreve só o
   que precisa. `mount` sempre — nunca `shallowMount`.
-- Registre a infraestrutura por `global.plugins`: **PrimeVue sempre**; **Pinia real** quando o
+- Registre a infraestrutura por `global.plugins`: **Vuetify sempre**; **Pinia real** quando o
   componente lê ou escreve store. Nunca stubar a store.
 - Selecione por **classe BEM** (`wrapper.get(".base-select")`), a mesma do `<style>`.
   `data-testid` é para o Playwright, não para o unit.

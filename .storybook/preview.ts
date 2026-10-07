@@ -1,15 +1,13 @@
 import type { Preview } from "@storybook/vue3-vite"
 import { setup } from "@storybook/vue3-vite"
-import PrimeVue from "primevue/config"
 
-import { primeVueOptions } from "../src/plugins/primevue"
+import { createAppVuetify } from "../src/plugins/vuetify"
 import "../src/assets/styles/main.less"
 
-// O Storybook não passa pelos plugins do app, então instala o PrimeVue por conta
-// própria — reusando as mesmas opções, para que story, teste e aplicação vejam a
-// mesma configuração (incluindo a licença).
+// O Storybook não passa pelos plugins do app, então recebe uma instância própria
+// com a mesma configuração de tema usada pela aplicação e pelos testes.
 setup((app) => {
-    app.use(PrimeVue, primeVueOptions)
+    app.use(createAppVuetify())
 })
 
 const preview: Preview = {

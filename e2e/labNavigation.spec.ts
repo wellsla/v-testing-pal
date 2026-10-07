@@ -20,7 +20,9 @@ test("mantém o status escolhido após recarregar a página", async ({ page }) =
     await page.goto("/")
     await expect(page.getByTestId("progress-summary")).toContainText(`0/${LABS.length}`)
 
-    await page.getByLabel("Status do lab").first().click()
+    // O VSelect mantém o input acessível sob a superfície visual do campo; abrir
+    // pelo teclado exercita o mesmo combobox sem depender da estrutura interna.
+    await page.getByLabel("Status do lab").first().press("Enter")
     await page.getByRole("option", { name: "Concluído" }).click()
     await expect(page.getByTestId("progress-summary")).toContainText(`1/${LABS.length}`)
 

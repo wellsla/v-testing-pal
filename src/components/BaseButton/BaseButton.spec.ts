@@ -1,16 +1,15 @@
 import { mount } from "@vue/test-utils"
-import PrimeVue from "primevue/config"
 import { describe, expect, it } from "vitest"
 
 import BaseButton from "@/components/BaseButton/BaseButton.vue"
-import { primeVueOptions } from "@/plugins/primevue.ts"
+import { createAppVuetify } from "@/plugins/vuetify.ts"
 
 function mountBaseButton(props: Record<string, unknown> = {}, slots: Record<string, string> = {}) {
     return mount(BaseButton, {
         props: { label: "Salvar", ...props },
         slots,
         global: {
-            plugins: [[PrimeVue, primeVueOptions]],
+            plugins: [createAppVuetify()],
         },
     })
 }

@@ -1,17 +1,16 @@
 import { mount, RouterLinkStub } from "@vue/test-utils"
-import PrimeVue from "primevue/config"
 import { describe, expect, it } from "vitest"
 
 import LabPractice from "@/pages/labs/mountProps/LabPractice.vue"
 import BaseTag from "@/components/BaseTag/BaseTag.vue"
-import { primeVueOptions } from "@/plugins/primevue.ts"
+import { createAppVuetify } from "@/plugins/vuetify.ts"
 
 // A página usa LabShell, que renderiza <router-link>. RouterLinkStub troca o
 // componente por um dublê, evitando montar um router inteiro só por causa disso.
 function mountLabPractice() {
     return mount(LabPractice, {
         global: {
-            plugins: [[PrimeVue, primeVueOptions]],
+            plugins: [createAppVuetify()],
             stubs: { RouterLink: RouterLinkStub },
         },
     })

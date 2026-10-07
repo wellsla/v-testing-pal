@@ -32,7 +32,7 @@ import LabShell from "@/features/lab/components/LabShell.vue"
 
     &__item::marker {
         font-weight: @font-weight-semibold;
-        color: var(--p-text-muted-color);
+        color: var(--app-color-text-muted);
     }
 }
 </style>

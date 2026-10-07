@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import PrimeProgressBar from "primevue/progressbar"
+import { VProgressLinear } from "vuetify/components/VProgressLinear"
 
 defineProps<{
     value: number
@@ -7,8 +7,15 @@ defineProps<{
 </script>
 
 <template>
-    <prime-progress-bar
+    <v-progress-linear
         class="base-progress-bar"
-        :value="value"
-    />
+        color="primary"
+        :model-value="value"
+        height="20"
+        rounded
+    >
+        <template #default="{ value: currentValue }">
+            <strong>{{ Math.round(currentValue) }}%</strong>
+        </template>
+    </v-progress-linear>
 </template>

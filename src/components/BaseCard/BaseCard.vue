@@ -1,32 +1,31 @@
 <script setup lang="ts">
-import PrimeCard from "primevue/card"
+import { VCard, VCardActions, VCardSubtitle, VCardText, VCardTitle } from "vuetify/components/VCard"
 </script>
 
 <template>
-    <prime-card class="base-card">
-        <template
+    <v-card
+        class="base-card"
+        variant="outlined"
+    >
+        <v-card-title
             v-if="$slots.title"
-            #title
         >
             <slot name="title" />
-        </template>
-        <template
+        </v-card-title>
+        <v-card-subtitle
             v-if="$slots.subtitle"
-            #subtitle
         >
             <slot name="subtitle" />
-        </template>
-        <template
+        </v-card-subtitle>
+        <v-card-text
             v-if="$slots.content"
-            #content
         >
             <slot name="content" />
-        </template>
-        <template
+        </v-card-text>
+        <v-card-actions
             v-if="$slots.footer"
-            #footer
         >
             <slot name="footer" />
-        </template>
-    </prime-card>
+        </v-card-actions>
+    </v-card>
 </template>

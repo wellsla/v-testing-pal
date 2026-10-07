@@ -15,6 +15,14 @@ export default mergeConfig(
     viteConfig,
     defineConfig({
         test: {
+            // Vuetify components import their CSS from ESM modules. Keep the
+            // package inside Vite's transform pipeline instead of asking Node
+            // to load those CSS files as external modules.
+            server: {
+                deps: {
+                    inline: ["vuetify"],
+                },
+            },
             projects: [
                 {
                     extends: true,
